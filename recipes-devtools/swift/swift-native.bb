@@ -20,7 +20,7 @@ def swift_host_arch(d):
 def swift_native_arch_checksum(d):
     sha256 = {
       "x86_64": "fe1513e441ab653a134f9fd35855fe5dddac5fa716c0b0fe119eb76757525f05",
-      "aarch64": "0753ec4fb786c626a681803c25ea3c681df583f0f576a6e326a25bd92294b4c6"
+      "aarch64": "fbb4282ec60107cc844700aac6c7a8115534defb1c9b36867bd77c0829e5b163"
     }
 
     host_arch = d.getVar('HOST_ARCH')
@@ -29,10 +29,12 @@ def swift_native_arch_checksum(d):
 SWIFT_ARCH_SUFFIX = "${@swift_native_arch_suffix(d)}"
 SWIFT_HOST_ARCH = "${@swift_host_arch(d)}"
 
-SWIFT_LINUX_DISTRO = "amazonlinux2"
+SWIFT_LINUX_DISTRO = "ubuntu"
+SWIFT_LINUX_DISTRO_VERS = "22.04"
+SWIFT_LINUX_DISTRO_COMPACT = "${SWIFT_LINUX_DISTRO}2204"
 
-SRC_DIR = "${SWIFT_TAG}-${SWIFT_LINUX_DISTRO}${SWIFT_ARCH_SUFFIX}"
-SRC_URI = "https://download.swift.org/swift-${SWIFT_VERSION}-release/${SWIFT_LINUX_DISTRO}${SWIFT_ARCH_SUFFIX}/${SWIFT_TAG}/${SWIFT_TAG}-${SWIFT_LINUX_DISTRO}${SWIFT_ARCH_SUFFIX}.tar.gz"
+SRC_DIR = "${SWIFT_TAG}-${SWIFT_LINUX_DISTRO}${SWIFT_LINUX_DISTRO_VERS}${SWIFT_ARCH_SUFFIX}"
+SRC_URI = "https://download.swift.org/swift-${SWIFT_VERSION}-release/${SWIFT_LINUX_DISTRO_COMPACT}${SWIFT_ARCH_SUFFIX}/${SWIFT_TAG}/${SWIFT_TAG}-${SWIFT_LINUX_DISTRO}${SWIFT_LINUX_DISTRO_VERS}${SWIFT_ARCH_SUFFIX}.tar.gz"
 SRC_URI[sha256sum] = "${@swift_native_arch_checksum(d)}"
 
 DEPENDS = "curl"
